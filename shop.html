@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport"
+      content="width=device-width,
+      initial-scale=1.0" />
+      <title>Shop | Back Bencher Pet
+      Wardrobe</title>
+      <link rel="preconnect"
+      href="https://fonts.googleapis.com" />
+      <link rel="preconnect"
+      href="https://fonts.gstatic.com" crossorigin
+      />
+      <link
+      href="https://fonts.googleapis.com/css2?famil
+      y=Outfit:wght@500;700;800&family=Plus+Jakarta
+      +Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet" />
+      <link rel="stylesheet" href="css/styles.css"
+      />
+      <!-- Easebuzz Checkout v2 SDK -->
+      <script
+      src="https://ebz-static.s3.ap-south-1.amazona
+      ws.com/easecheckout/v2.0.0/easebuzz-checkout-
+      v2.min.js" defer></script>
+      <script src="js/app.js" defer></script>
+    </head>
+    <body data-page="shop">
+      <header class="site-header">
+        <div class="container nav-wrapper">
+          <a href="index.html" class="brand">
+            <span class="brand-badge">BB</span>
+            <span>Back Bencher</span>
+          </a>
+
+          <button class="nav-toggle"
+          id="nav-toggle" aria-label="Toggle
+          navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+
+          <nav class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html"
+            class="active">Shop</a>
+            <a href="contact.html">Contact</a>
+            <button class="cart-btn"
+            id="open-cart-btn" type="button">
+              Cart <span class="cart-count"
+              id="cart-count">0</span>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-banner">
+          <div class="container">
+            <span class="eyebrow">Back Bencher
+            Collection</span>
+            <h1>Shop Pet Wardrobe</h1>
+            <p>Pick a size, add to your bag, and
+            check out seamlessly with Easebuzz.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="shop-controls">
+              <div class="filter-pills"
+              id="category-filters" role="group"
+              aria-label="Filter by category">
+                <button class="filter-pill active"
+                data-category="All"
+                type="button">All</button>
+                <button class="filter-pill"
+                data-category="Hoodies"
+                type="button">Hoodies</button>
+                <button class="filter-pill"
+                data-category="Jackets"
+                type="button">Jackets</button>
+                <button class="filter-pill"
+                data-category="Accessories"
+                type="button">Accessories</button>
+                <button class="filter-pill"
+                data-category="Festive"
+                type="button">Festive</button>
+              </div>
+
+              <div class="shop-inputs">
+                <input type="search"
+                id="search-input"
+                placeholder="Search hoodies, coats,
+                bandanas..." aria-label="Search
+                products" />
+                <select id="pet-filter"
+                aria-label="Filter by pet type">
+                  <option value="All">All
+                  Pets</option>
+                  <option value="Dog">Dogs</option>
+                  <option value="Cat">Cats</option>
+                </select>
+                <select id="sort-select"
+                aria-label="Sort products">
+                  <option value="featured">Sort:
+                  Featured</option>
+                  <option value="price-asc">Price:
+                  Low to High</option>
+                  <option value="price-desc">Price:
+                  High to Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="product-grid"
+            id="shop-grid"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div>
+            <a href="index.html" class="brand
+            footer-brand">
+              <span class="brand-badge">BB</span>
+              <span>Back Bencher</span>
+            </a>
+            <p class="footer-note">Playful, durable
+            pet wardrobe crafted in India for dogs
+            and cats.</p>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a
+              href="index.html">Home</a></li>
+              <li><a href="shop.html">Shop
+              Wardrobe</a></li>
+              <li><a href="contact.html">Contact
+              &amp; Sizing</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Payments &amp; Support</h4>
+            <p class="footer-note">Powered by
+            Easebuzz Payment Gateway</p>
+            <p
+            class="footer-note">hello@backbencherpe
+            ts.com</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span id="year"></span> Back
+          Bencher Pet Wardrobe. All rights
+          reserved.</p>
+        </div>
+      </footer>
+
+      <!-- Cart & Easebuzz Checkout Drawer -->
+      <aside class="cart-drawer" id="cart-drawer"
+      aria-hidden="true">
+        <div class="cart-backdrop"
+        id="cart-backdrop"></div>
+        <div class="cart-panel" role="dialog"
+        aria-label="Shopping Cart">
+          <div class="cart-header">
+            <h3>Your Pet Bag</h3>
+            <button class="icon-btn"
+            id="close-cart-btn" type="button"
+            aria-label="Close
+            cart">&times;</button>
+          </div>
+
+          <div class="cart-items"
+          id="cart-items"></div>
+
+          <div class="cart-footer"
+          id="cart-footer">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong
+              id="cart-subtotal">&#8377;0</strong>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span
+              id="cart-shipping">&#8377;0</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <strong
+              id="cart-total">&#8377;0</strong>
+            </div>
+            <button class="btn btn-primary
+            btn-block" id="proceed-checkout-btn"
+            type="button">
+              Checkout with Easebuzz
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Easebuzz Customer Details & Payment
+      Modal -->
+      <div class="modal" id="checkout-modal"
+      aria-hidden="true">
+        <div class="modal-backdrop"
+        id="checkout-backdrop"></div>
+        <div class="modal-card" role="dialog"
+        aria-label="Easebuzz Checkout">
+          <div class="modal-header">
+            <div>
+              <span class="eyebrow">Secure
+              Payment</span>
+              <h3>Easebuzz Checkout</h3>
+            </div>
+            <button class="icon-btn"
+            id="close-checkout-btn" type="button"
+            aria-label="Close
+            checkout">&times;</button>
+          </div>
+
+          <form id="checkout-form"
+          class="checkout-form">
+            <div class="form-row">
+              <label for="cust-name">Full Name
+              *</label>
+              <input type="text" id="cust-name"
+              required placeholder="e.g. Aarav
+              Sharma" />
+            </div>
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="cust-email">Email
+                *</label>
+                <input type="email" id="cust-email"
+                required
+                placeholder="aarav@example.com" />
+              </div>
+              <div class="form-row">
+                <label for="cust-phone">Phone (10
+                digits) *</label>
+                <input type="tel" id="cust-phone"
+                required pattern="[0-9]{10}"
+                placeholder="9876543210" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="cust-address">Delivery
+              Address *</label>
+              <textarea id="cust-address" rows="2"
+              required placeholder="House/Flat no.,
+              Street, City, PIN"></textarea>
+            </div>
+
+            <div class="checkout-total-box">
+              <span>Order Payable:</span>
+              <strong
+              id="checkout-amount">&#8377;0</strong
+              >
+            </div>
+
+            <p class="gateway-note"
+            id="gateway-status-note">
+              You will complete payment safely via
+              Easebuzz (UPI, Cards, NetBanking,
+              Wallets).
+            </p>
+
+            <button type="submit" class="btn
+            btn-primary btn-block"
+            id="pay-now-btn">
+              Pay Now via Easebuzz
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status"
+      aria-live="polite"></div>
+    </body>
+    </html>
