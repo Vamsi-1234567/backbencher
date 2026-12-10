@@ -1,0 +1,339 @@
+
+{% comment %}
+  BACKBENCHER - Custom Homepage
+{% endcomment %}
+
+{{ 'backbencher.css' | asset_url | stylesheet_tag }}
+
+<section class="bb-home">
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="bb-announcement">
+    BE DIFFERENT. BE ORIGINAL.
+  </div>
+
+  <!-- HEADER -->
+  <header class="bb-header">
+    <a href="/pages/backbencher" class="bb-logo">
+      <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/69f0e81ae72c0.png?v=1794893317"
+        class="bb-logo-image" alt="Backbenchers" width="867" height="249">
+    </a>
+
+    <nav class="bb-nav">
+      <a href="/pages/backbencher">Home</a>
+      <a href="#bb-custom-products">Personalized Products</a>
+      <a href="#bb-shop">Collections</a>
+      <a href="#bb-about">About Us</a>
+    </nav>
+
+    <div class="bb-header-actions">
+      <a href="/search">Search</a>
+      <a href="/cart">Cart</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="bb-hero">
+    {% if section.settings.hero_image != blank %}
+      <img
+        src="{{ section.settings.hero_image | image_url: width: 2000 }}"
+        alt="BACKBENCHER personalized products"
+        width="{{ section.settings.hero_image.width }}"
+        height="{{ section.settings.hero_image.height }}"
+        fetchpriority="high">
+    {% else %}
+      <div class="bb-hero-placeholder">
+        <p>BE DIFFERENT. BE ORIGINAL.</p>
+        <h1>Make It Personal.</h1>
+        <a href="#bb-custom-products">EXPLORE PRODUCTS</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- PERSONALIZED PRODUCTS -->
+  <section class="bb-custom-products" id="bb-custom-products">
+    <div class="bb-custom-inner">
+
+      <div class="bb-heading">
+        <p class="bb-label">BACKBENCHER COLLECTION</p>
+        <h2>Personalized Products</h2>
+        <p>Make your favourite moments more special with customized products.</p>
+      </div>
+
+      <div class="bb-custom-grid">
+
+        <a href="/collections/bb-pet-name-tags" class="bb-custom-card">
+          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/Pet_name_Tags.webp?v=1794485276" alt="Pet Name Tags" loading="lazy">
+          <h3>Pet Name Tags</h3>
+        </a>
+
+        <a href="/collections/pet-mugs" class="bb-custom-card">
+          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/CUSTOMIZED_MUGS.webp?v=1794485929" alt="Customized Mugs" loading="lazy">
+          <h3>Customized Mugs</h3>
+        </a>
+
+        <a href="/collections/cushion-cover" class="bb-custom-card">
+          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/PET_CUSHIONS.webp?v=1794486079" alt="Pet Cushions" loading="lazy">
+          <h3>Pet Cushions</h3>
+        </a>
+
+        <a href="/collections/customized-t-shirt" class="bb-custom-card">
+          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/Total_t_shirts_2.webp?v=1796396800" alt="Pet T-Shirts" loading="lazy">
+          <h3>Pet T-Shirts</h3>
+        </a>
+
+        <a href="/collections/pet-photo-frames" class="bb-custom-card">
+          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/pet_photo_frame.webp?v=1794547261" alt="Pet Photo Frames" loading="lazy">
+          <h3>Pet Photo Frames</h3>
+        </a>
+
+        <a href="/collections/pet-tshirts" class="bb-custom-card">
+          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/pet_parent.webp?v=1794547491" alt="Pet Parent T-Shirts" loading="lazy">
+          <h3>Pet Parent T-Shirts</h3>
+        </a>
+
+        <a href="/collections/pet-bandanas" class="bb-custom-card">
+          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/Bag.webp?v=1794547844" alt="Custom Pet Parent Bags" loading="lazy">
+          <h3>Custom Pet Parent Bags</h3>
+        </a>
+
+        <a href="/collections/pet-keychains" class="bb-custom-card">
+          {% if section.settings.keychain_image != blank %}
+            <img src="{{ section.settings.keychain_image | image_url: width: 800 }}" alt="Pet Keychains" loading="lazy">
+          {% else %}
+            <div class="bb-image-placeholder">
+              <span>Upload Keychain Image</span>
+            </div>
+          {% endif %}
+          <h3>Pet Keychains</h3>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="bb-shop" id="bb-shop">
+    <div class="bb-heading">
+      <p class="bb-label">EXPLORE OUR COLLECTION</p>
+      <h2>Made Just for You.</h2>
+      <p>Discover products that match your personality and style.</p>
+    </div>
+
+    <div class="bb-category-grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'category' %}
+          <a href="{{ block.settings.link | default: '/collections/all' }}"
+             class="bb-category-card"
+             {{ block.shopify_attributes }}>
+
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | image_url: width: 900 }}"
+                alt="{{ block.settings.title | escape }}" loading="lazy">
+            {% else %}
+              <div class="bb-image-placeholder">
+                <span>Upload Category Image</span>
+              </div>
+            {% endif %}
+
+            <div class="bb-category-title">
+              <h3>{{ block.settings.title | escape }}</h3>
+              <span>SHOP NOW →</span>
+            </div>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- FEATURED COLLECTION -->
+  {% if section.settings.featured_collection != blank %}
+    <section class="bb-featured">
+      <div class="bb-heading">
+        <p class="bb-label">OUR PICKS</p>
+        <h2>{{ section.settings.featured_title | escape }}</h2>
+      </div>
+
+      <div class="bb-product-grid">
+        {% for product in section.settings.featured_collection.products limit: 4 %}
+          <a href="{{ product.url }}" class="bb-product-card">
+            {% if product.featured_image != blank %}
+              <img src="{{ product.featured_image | image_url: width: 700 }}"
+                alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                loading="lazy">
+            {% endif %}
+            <h3>{{ product.title | escape }}</h3>
+            <p>{{ product.price | money }}</p>
+          </a>
+        {% else %}
+          <p>No products found in this collection yet.</p>
+        {% endfor %}
+      </div>
+
+      <div class="bb-view-all">
+        <a href="{{ section.settings.featured_collection.url }}">VIEW ALL PRODUCTS</a>
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- HOW IT WORKS -->
+  <section class="bb-how">
+    <div class="bb-heading">
+      <p class="bb-label">SIMPLE AND EASY</p>
+      <h2>How It Works</h2>
+      <p>Your memories. Your style. Your customized product.</p>
+    </div>
+
+    <div class="bb-steps">
+      <div class="bb-step">
+        <span>01</span>
+        <h3>Choose Your Product</h3>
+        <p>Explore our collection and select your favourite product.</p>
+      </div>
+
+      <div class="bb-step">
+        <span>02</span>
+        <h3>Share Your Design</h3>
+        <p>Provide your photo, name or customization details.</p>
+      </div>
+
+      <div class="bb-step">
+        <span>03</span>
+        <h3>We Create It</h3>
+        <p>We prepare your personalized product with care.</p>
+      </div>
+
+      <div class="bb-step">
+        <span>04</span>
+        <h3>Enjoy Your Product</h3>
+        <p>Receive your customized product and enjoy your memories.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="bb-about" id="bb-about">
+    <div class="bb-about-content">
+      <p class="bb-label">ABOUT BACKBENCHER</p>
+      <h2>Not Ordinary. Always Original.</h2>
+      <p>
+        BACKBENCHER is all about creativity, individuality and personal style.
+        We bring your ideas and memories to life through customized products
+        made especially for you.
+      </p>
+      <a href="/collections/all">EXPLORE OUR PRODUCTS</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bb-footer">
+    <div class="bb-footer-inner">
+      <div>
+        <a href="/pages/backbencher" class="bb-footer-logo">
+          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/Backbenchers.webp?v=1794896497"
+            class="bb-logo-image" alt="Backbenchers" width="867" height="249">
+        </a>
+        <p>BE DIFFERENT. BE ORIGINAL.</p>
+      </div>
+
+      <div class="bb-footer-links">
+        <a href="/pages/backbencher">Home</a>
+        <a href="/collections/all">Shop All</a>
+        <a href="/pages/contact">Contact</a>
+        <a href="/policies/refund-policy">Refund Policy</a>
+        <a href="/policies/shipping-policy">Shipping Policy</a>
+      </div>
+    </div>
+
+    <div class="bb-copyright">
+      © {{ 'now' | date: '%Y' }} BACKBENCHER. All rights reserved.
+    </div>
+  </footer>
+
+</section>
+
+<script src="{{ 'backbencher.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Backbencher Home",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero banner image"
+    },
+    {
+      "type": "image_picker",
+      "id": "keychain_image",
+      "label": "Pet keychains image"
+    },
+    {
+      "type": "collection",
+      "id": "featured_collection",
+      "label": "Featured collection"
+    },
+    {
+      "type": "text",
+      "id": "featured_title",
+      "label": "Featured collection heading",
+      "default": "Featured Products"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Collection category",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category title",
+          "default": "New Collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Backbencher Home",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "title": "Customized T-Shirts"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Customized Bags"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Photo Frames"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Customized Gifts"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
