@@ -1,339 +1,359 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport"
+      content="width=device-width,
+      initial-scale=1.0" />
+      <title>Back Bencher | Pet Wardrobe &amp;
+      Streetwear</title>
+      <link rel="preconnect"
+      href="https://fonts.googleapis.com" />
+      <link rel="preconnect"
+      href="https://fonts.gstatic.com" crossorigin
+      />
+      <link
+      href="https://fonts.googleapis.com/css2?famil
+      y=Outfit:wght@500;700;800&family=Plus+Jakarta
+      +Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet" />
+      <link rel="stylesheet" href="css/styles.css"
+      />
+      <!-- Easebuzz Checkout v2 SDK -->
+      <script
+      src="https://ebz-static.s3.ap-south-1.amazona
+      ws.com/easecheckout/v2.0.0/easebuzz-checkout-
+      v2.min.js" defer></script>
+      <script src="js/app.js" defer></script>
+    </head>
+    <body data-page="home">
+      <header class="site-header">
+        <div class="container nav-wrapper">
+          <a href="index.html" class="brand">
+            <span class="brand-badge">BB</span>
+            <span>Back Bencher</span>
+          </a>
 
-{% comment %}
-  BACKBENCHER - Custom Homepage
-{% endcomment %}
+          <button class="nav-toggle"
+          id="nav-toggle" aria-label="Toggle
+          navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
 
-{{ 'backbencher.css' | asset_url | stylesheet_tag }}
+          <nav class="nav-links" id="nav-links">
+            <a href="index.html"
+            class="active">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="contact.html">Contact</a>
+            <button class="cart-btn"
+            id="open-cart-btn" type="button">
+              Cart <span class="cart-count"
+              id="cart-count">0</span>
+            </button>
+          </nav>
+        </div>
+      </header>
 
-<section class="bb-home">
-
-  <!-- ANNOUNCEMENT BAR -->
-  <div class="bb-announcement">
-    BE DIFFERENT. BE ORIGINAL.
-  </div>
-
-  <!-- HEADER -->
-  <header class="bb-header">
-    <a href="/pages/backbencher" class="bb-logo">
-      <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/69f0e81ae72c0.png?v=1794893317"
-        class="bb-logo-image" alt="Backbenchers" width="867" height="249">
-    </a>
-
-    <nav class="bb-nav">
-      <a href="/pages/backbencher">Home</a>
-      <a href="#bb-custom-products">Personalized Products</a>
-      <a href="#bb-shop">Collections</a>
-      <a href="#bb-about">About Us</a>
-    </nav>
-
-    <div class="bb-header-actions">
-      <a href="/search">Search</a>
-      <a href="/cart">Cart</a>
-    </div>
-  </header>
-
-  <!-- HERO -->
-  <div class="bb-hero">
-    {% if section.settings.hero_image != blank %}
-      <img
-        src="{{ section.settings.hero_image | image_url: width: 2000 }}"
-        alt="BACKBENCHER personalized products"
-        width="{{ section.settings.hero_image.width }}"
-        height="{{ section.settings.hero_image.height }}"
-        fetchpriority="high">
-    {% else %}
-      <div class="bb-hero-placeholder">
-        <p>BE DIFFERENT. BE ORIGINAL.</p>
-        <h1>Make It Personal.</h1>
-        <a href="#bb-custom-products">EXPLORE PRODUCTS</a>
-      </div>
-    {% endif %}
-  </div>
-
-  <!-- PERSONALIZED PRODUCTS -->
-  <section class="bb-custom-products" id="bb-custom-products">
-    <div class="bb-custom-inner">
-
-      <div class="bb-heading">
-        <p class="bb-label">BACKBENCHER COLLECTION</p>
-        <h2>Personalized Products</h2>
-        <p>Make your favourite moments more special with customized products.</p>
-      </div>
-
-      <div class="bb-custom-grid">
-
-        <a href="/collections/bb-pet-name-tags" class="bb-custom-card">
-          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/Pet_name_Tags.webp?v=1794485276" alt="Pet Name Tags" loading="lazy">
-          <h3>Pet Name Tags</h3>
-        </a>
-
-        <a href="/collections/pet-mugs" class="bb-custom-card">
-          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/CUSTOMIZED_MUGS.webp?v=1794485929" alt="Customized Mugs" loading="lazy">
-          <h3>Customized Mugs</h3>
-        </a>
-
-        <a href="/collections/cushion-cover" class="bb-custom-card">
-          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/PET_CUSHIONS.webp?v=1794486079" alt="Pet Cushions" loading="lazy">
-          <h3>Pet Cushions</h3>
-        </a>
-
-        <a href="/collections/customized-t-shirt" class="bb-custom-card">
-          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/Total_t_shirts_2.webp?v=1796396800" alt="Pet T-Shirts" loading="lazy">
-          <h3>Pet T-Shirts</h3>
-        </a>
-
-        <a href="/collections/pet-photo-frames" class="bb-custom-card">
-          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/pet_photo_frame.webp?v=1794547261" alt="Pet Photo Frames" loading="lazy">
-          <h3>Pet Photo Frames</h3>
-        </a>
-
-        <a href="/collections/pet-tshirts" class="bb-custom-card">
-          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/pet_parent.webp?v=1794547491" alt="Pet Parent T-Shirts" loading="lazy">
-          <h3>Pet Parent T-Shirts</h3>
-        </a>
-
-        <a href="/collections/pet-bandanas" class="bb-custom-card">
-          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/Bag.webp?v=1794547844" alt="Custom Pet Parent Bags" loading="lazy">
-          <h3>Custom Pet Parent Bags</h3>
-        </a>
-
-        <a href="/collections/pet-keychains" class="bb-custom-card">
-          {% if section.settings.keychain_image != blank %}
-            <img src="{{ section.settings.keychain_image | image_url: width: 800 }}" alt="Pet Keychains" loading="lazy">
-          {% else %}
-            <div class="bb-image-placeholder">
-              <span>Upload Keychain Image</span>
-            </div>
-          {% endif %}
-          <h3>Pet Keychains</h3>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CATEGORIES -->
-  <section class="bb-shop" id="bb-shop">
-    <div class="bb-heading">
-      <p class="bb-label">EXPLORE OUR COLLECTION</p>
-      <h2>Made Just for You.</h2>
-      <p>Discover products that match your personality and style.</p>
-    </div>
-
-    <div class="bb-category-grid">
-      {% for block in section.blocks %}
-        {% if block.type == 'category' %}
-          <a href="{{ block.settings.link | default: '/collections/all' }}"
-             class="bb-category-card"
-             {{ block.shopify_attributes }}>
-
-            {% if block.settings.image != blank %}
-              <img src="{{ block.settings.image | image_url: width: 900 }}"
-                alt="{{ block.settings.title | escape }}" loading="lazy">
-            {% else %}
-              <div class="bb-image-placeholder">
-                <span>Upload Category Image</span>
+      <main>
+        <section class="hero">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <span class="pill">New Drop &bull;
+              Autumn Pet Streetwear</span>
+              <h1>Wardrobe Built for the Coolest
+              Pets in the Room.</h1>
+              <p>
+                Back Bencher crafts breathable
+                hoodies, weatherproof raincoats,
+                and statement bandanas
+                for dogs and cats who refuse to
+                blend in.
+              </p>
+              <div class="hero-actions">
+                <a href="shop.html" class="btn
+                btn-primary">Shop Collection</a>
+                <a href="contact.html" class="btn
+                btn-outline">Custom Pet Sizing</a>
               </div>
-            {% endif %}
-
-            <div class="bb-category-title">
-              <h3>{{ block.settings.title | escape }}</h3>
-              <span>SHOP NOW →</span>
+              <div class="hero-stats">
+                <div><strong>100%</strong><span>Com
+                bed Cotton</span></div>
+                <div><strong>XS &ndash;
+                XL</strong><span>Tailored
+                Fit</span></div>
+                <div><strong>UPI /
+                Cards</strong><span>Easebuzz
+                Secure</span></div>
+              </div>
             </div>
-          </a>
-        {% endif %}
-      {% endfor %}
-    </div>
-  </section>
 
-  <!-- FEATURED COLLECTION -->
-  {% if section.settings.featured_collection != blank %}
-    <section class="bb-featured">
-      <div class="bb-heading">
-        <p class="bb-label">OUR PICKS</p>
-        <h2>{{ section.settings.featured_title | escape }}</h2>
+            <div class="hero-visual">
+              <div class="lookbook-card">
+                <div
+                class="lookbook-tag">Bestseller
+                Look</div>
+                <div class="lookbook-emoji"
+                aria-hidden="true">&#128054;</div>
+                <h3>Varsity Fleece Hoodie</h3>
+                <p>Soft brushed inner lining with
+                leash-clip slit and snap
+                collar.</p>
+                <div
+                class="lookbook-price">&#8377;1,299
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">Browse by
+                Mood</span>
+                <h2>Pet Wardrobe Categories</h2>
+              </div>
+              <a href="shop.html"
+              class="text-link">View Full Catalog
+              &rarr;</a>
+            </div>
+
+            <div class="category-grid">
+              <a href="shop.html?category=Hoodies"
+              class="category-card">
+                <span
+                class="cat-icon">&#129509;</span>
+                <h3>Hoodies &amp; Tees</h3>
+                <p>Everyday street comfort</p>
+              </a>
+              <a href="shop.html?category=Jackets"
+              class="category-card">
+                <span
+                class="cat-icon">&#129508;</span>
+                <h3>Jackets &amp; Rainwear</h3>
+                <p>Monsoon &amp; winter ready</p>
+              </a>
+              <a
+              href="shop.html?category=Accessories"
+              class="category-card">
+                <span
+                class="cat-icon">&#127872;</span>
+                <h3>Bandanas &amp; Collars</h3>
+                <p>Lightweight daily flair</p>
+              </a>
+              <a href="shop.html?category=Festive"
+              class="category-card">
+                <span
+                class="cat-icon">&#10024;</span>
+                <h3>Festive Edit</h3>
+                <p>Kurtas &amp; party bows</p>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-alt">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">Back Bencher
+                Picks</span>
+                <h2>Featured Wardrobe Drops</h2>
+              </div>
+              <a href="shop.html" class="btn
+              btn-outline btn-sm">Explore All</a>
+            </div>
+
+            <div class="product-grid"
+            id="featured-grid"></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container features-grid">
+            <div class="feature-box">
+              <h3>Zero-Chafe Stitching</h3>
+              <p>Flatlock seams and stretch rib
+              cuffs designed for active zoomies and
+              long naps.</p>
+            </div>
+            <div class="feature-box">
+              <h3>Easy Belly Cutouts</h3>
+              <p>Thoughtful high-cut underbelly
+              tailoring keeps outfits dry on
+              outdoor walks.</p>
+            </div>
+            <div class="feature-box">
+              <h3>Easebuzz Protected Checkout</h3>
+              <p>Pay safely via UPI, Credit/Debit
+              Cards, NetBanking, or Wallets in
+              seconds.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div>
+            <a href="index.html" class="brand
+            footer-brand">
+              <span class="brand-badge">BB</span>
+              <span>Back Bencher</span>
+            </a>
+            <p class="footer-note">Playful, durable
+            pet wardrobe crafted in India for dogs
+            and cats.</p>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a
+              href="index.html">Home</a></li>
+              <li><a href="shop.html">Shop
+              Wardrobe</a></li>
+              <li><a href="contact.html">Contact
+              &amp; Sizing</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Payments &amp; Support</h4>
+            <p class="footer-note">Powered by
+            Easebuzz Payment Gateway</p>
+            <p
+            class="footer-note">hello@backbencherpe
+            ts.com</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span id="year"></span> Back
+          Bencher Pet Wardrobe. All rights
+          reserved.</p>
+        </div>
+      </footer>
+
+      <!-- Cart & Easebuzz Checkout Drawer -->
+      <aside class="cart-drawer" id="cart-drawer"
+      aria-hidden="true">
+        <div class="cart-backdrop"
+        id="cart-backdrop"></div>
+        <div class="cart-panel" role="dialog"
+        aria-label="Shopping Cart">
+          <div class="cart-header">
+            <h3>Your Pet Bag</h3>
+            <button class="icon-btn"
+            id="close-cart-btn" type="button"
+            aria-label="Close
+            cart">&times;</button>
+          </div>
+
+          <div class="cart-items"
+          id="cart-items"></div>
+
+          <div class="cart-footer"
+          id="cart-footer">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong
+              id="cart-subtotal">&#8377;0</strong>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span
+              id="cart-shipping">&#8377;0</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <strong
+              id="cart-total">&#8377;0</strong>
+            </div>
+            <button class="btn btn-primary
+            btn-block" id="proceed-checkout-btn"
+            type="button">
+              Checkout with Easebuzz
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Easebuzz Customer Details & Payment
+      Modal -->
+      <div class="modal" id="checkout-modal"
+      aria-hidden="true">
+        <div class="modal-backdrop"
+        id="checkout-backdrop"></div>
+        <div class="modal-card" role="dialog"
+        aria-label="Easebuzz Checkout">
+          <div class="modal-header">
+            <div>
+              <span class="eyebrow">Secure
+              Payment</span>
+              <h3>Easebuzz Checkout</h3>
+            </div>
+            <button class="icon-btn"
+            id="close-checkout-btn" type="button"
+            aria-label="Close
+            checkout">&times;</button>
+          </div>
+
+          <form id="checkout-form"
+          class="checkout-form">
+            <div class="form-row">
+              <label for="cust-name">Full Name
+              *</label>
+              <input type="text" id="cust-name"
+              required placeholder="e.g. Aarav
+              Sharma" />
+            </div>
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="cust-email">Email
+                *</label>
+                <input type="email" id="cust-email"
+                required
+                placeholder="aarav@example.com" />
+              </div>
+              <div class="form-row">
+                <label for="cust-phone">Phone (10
+                digits) *</label>
+                <input type="tel" id="cust-phone"
+                required pattern="[0-9]{10}"
+                placeholder="9876543210" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="cust-address">Delivery
+              Address *</label>
+              <textarea id="cust-address" rows="2"
+              required placeholder="House/Flat no.,
+              Street, City, PIN"></textarea>
+            </div>
+
+            <div class="checkout-total-box">
+              <span>Order Payable:</span>
+              <strong
+              id="checkout-amount">&#8377;0</strong
+              >
+            </div>
+
+            <p class="gateway-note"
+            id="gateway-status-note">
+              You will complete payment safely via
+              Easebuzz (UPI, Cards, NetBanking,
+              Wallets).
+            </p>
+
+            <button type="submit" class="btn
+            btn-primary btn-block"
+            id="pay-now-btn">
+              Pay Now via Easebuzz
+            </button>
+          </form>
+        </div>
       </div>
 
-      <div class="bb-product-grid">
-        {% for product in section.settings.featured_collection.products limit: 4 %}
-          <a href="{{ product.url }}" class="bb-product-card">
-            {% if product.featured_image != blank %}
-              <img src="{{ product.featured_image | image_url: width: 700 }}"
-                alt="{{ product.featured_image.alt | default: product.title | escape }}"
-                loading="lazy">
-            {% endif %}
-            <h3>{{ product.title | escape }}</h3>
-            <p>{{ product.price | money }}</p>
-          </a>
-        {% else %}
-          <p>No products found in this collection yet.</p>
-        {% endfor %}
-      </div>
-
-      <div class="bb-view-all">
-        <a href="{{ section.settings.featured_collection.url }}">VIEW ALL PRODUCTS</a>
-      </div>
-    </section>
-  {% endif %}
-
-  <!-- HOW IT WORKS -->
-  <section class="bb-how">
-    <div class="bb-heading">
-      <p class="bb-label">SIMPLE AND EASY</p>
-      <h2>How It Works</h2>
-      <p>Your memories. Your style. Your customized product.</p>
-    </div>
-
-    <div class="bb-steps">
-      <div class="bb-step">
-        <span>01</span>
-        <h3>Choose Your Product</h3>
-        <p>Explore our collection and select your favourite product.</p>
-      </div>
-
-      <div class="bb-step">
-        <span>02</span>
-        <h3>Share Your Design</h3>
-        <p>Provide your photo, name or customization details.</p>
-      </div>
-
-      <div class="bb-step">
-        <span>03</span>
-        <h3>We Create It</h3>
-        <p>We prepare your personalized product with care.</p>
-      </div>
-
-      <div class="bb-step">
-        <span>04</span>
-        <h3>Enjoy Your Product</h3>
-        <p>Receive your customized product and enjoy your memories.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="bb-about" id="bb-about">
-    <div class="bb-about-content">
-      <p class="bb-label">ABOUT BACKBENCHER</p>
-      <h2>Not Ordinary. Always Original.</h2>
-      <p>
-        BACKBENCHER is all about creativity, individuality and personal style.
-        We bring your ideas and memories to life through customized products
-        made especially for you.
-      </p>
-      <a href="/collections/all">EXPLORE OUR PRODUCTS</a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="bb-footer">
-    <div class="bb-footer-inner">
-      <div>
-        <a href="/pages/backbencher" class="bb-footer-logo">
-          <img src="https://cdn.shopify.com/s/files/1/0980/3707/2174/files/Backbenchers.webp?v=1794896497"
-            class="bb-logo-image" alt="Backbenchers" width="867" height="249">
-        </a>
-        <p>BE DIFFERENT. BE ORIGINAL.</p>
-      </div>
-
-      <div class="bb-footer-links">
-        <a href="/pages/backbencher">Home</a>
-        <a href="/collections/all">Shop All</a>
-        <a href="/pages/contact">Contact</a>
-        <a href="/policies/refund-policy">Refund Policy</a>
-        <a href="/policies/shipping-policy">Shipping Policy</a>
-      </div>
-    </div>
-
-    <div class="bb-copyright">
-      © {{ 'now' | date: '%Y' }} BACKBENCHER. All rights reserved.
-    </div>
-  </footer>
-
-</section>
-
-<script src="{{ 'backbencher.js' | asset_url }}" defer></script>
-
-{% schema %}
-{
-  "name": "Backbencher Home",
-  "settings": [
-    {
-      "type": "image_picker",
-      "id": "hero_image",
-      "label": "Hero banner image"
-    },
-    {
-      "type": "image_picker",
-      "id": "keychain_image",
-      "label": "Pet keychains image"
-    },
-    {
-      "type": "collection",
-      "id": "featured_collection",
-      "label": "Featured collection"
-    },
-    {
-      "type": "text",
-      "id": "featured_title",
-      "label": "Featured collection heading",
-      "default": "Featured Products"
-    }
-  ],
-  "blocks": [
-    {
-      "type": "category",
-      "name": "Collection category",
-      "settings": [
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Category image"
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Category title",
-          "default": "New Collection"
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "Collection link"
-        }
-      ]
-    }
-  ],
-  "presets": [
-    {
-      "name": "Backbencher Home",
-      "blocks": [
-        {
-          "type": "category",
-          "settings": {
-            "title": "Customized T-Shirts"
-          }
-        },
-        {
-          "type": "category",
-          "settings": {
-            "title": "Customized Bags"
-          }
-        },
-        {
-          "type": "category",
-          "settings": {
-            "title": "Photo Frames"
-          }
-        },
-        {
-          "type": "category",
-          "settings": {
-            "title": "Customized Gifts"
-          }
-        }
-      ]
-    }
-  ]
-}
-{% endschema %}
+      <div class="toast" id="toast" role="status"
+      aria-live="polite"></div>
+    </body>
+    </html>
